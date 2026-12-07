@@ -34,6 +34,7 @@
 #    2026-10-01    DH     DAOTHER-10577  Add msgTmplt_reply sign-off for Communication Reply.
 #    2026-10-20    DH     DAOTHER-10577  Greeting on reply and letter closings is Sincerely yours.
 #    2026-10-20    DH     DAOTHER-10694  Add 3-month and 6-month hold extension templates.
+#    2026-12-07    dh     DAOTHER-8341  Map-only withdrawn letter includes metadata-mmCIF redeposit instructions.
 ##
 """
 Convenience class to serve as source of message templates for dynamic population
@@ -666,6 +667,7 @@ Please do not use these accession IDs in any publications.
 %(msg_closing)s
 """
 
+    # Redeposit instructions are appended to thurs_wdrn_clause_em_map_only (DAOTHER-8341).
     msgTmplt_withdrawn_em_map_only = """Dear Depositors,
 
 This message is to inform you that your %(accession_ids)s (Deposition ID %(identifier)s) and the associated experimental data which were deposited with release instructions, '%(auth_rel_status_code_map)s', will be withdrawn on %(withdrawn_date)s.
