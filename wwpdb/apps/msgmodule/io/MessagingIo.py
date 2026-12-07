@@ -129,6 +129,7 @@
 #    2024-09-09    CS     Add process to send reminder on AUTH entry deposited as REL
 #    2024-09-18    CS     Change statusCode selection in __getDefaultMsgTmpltType for map-only entries
 #    2026-11-27    dh     loadDepositionModel() so a later letter does not reuse the first entry's model snapshot.
+#    2026-12-07    dh     DAOTHER-8341  Map-only withdraw letter tells depositors to reuse the attached metadata mmCIF.
 ##
 """
 Class to manage persistence/retrieval of messaging data
@@ -5354,6 +5355,9 @@ If you have changes to make to the entry please inform us by today, noon local t
 
         self.__thursWdrnClause += """
 Please use the latest annotated mmCIF file (attached) to start a new deposition if you need to redeposit the structure."""
+        # DAOTHER-8341. Always include this, including after the Thursday cutoff clears the clause above.
+        self.__thursWdrnClauseEmMapOnly += """
+If you need to redeposit the map, please use the latest annotated mmCIF file (attached) as a metadata mmCIF file to start a new deposition. You can also use the option "Based on a previous wwPDB deposition.\""""
 
     def __isWorkflow(self):
         """Determine if currently operating in Workflow Managed environment
