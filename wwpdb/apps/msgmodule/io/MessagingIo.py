@@ -5357,7 +5357,7 @@ If you have changes to make to the entry please inform us by today, noon local t
 Please use the latest annotated mmCIF file (attached) to start a new deposition if you need to redeposit the structure."""
         # DAOTHER-8341. Always include this, including after the Thursday cutoff clears the clause above.
         self.__thursWdrnClauseEmMapOnly += """
-If you need to redeposit the map, please use the latest annotated mmCIF file (attached) as a metadata mmCIF file to start a new deposition. You can also use the option "Based on a previous wwPDB deposition.\""""
+If you need to redeposit the map, please use the latest annotated mmCIF file (attached) as a metadata mmCIF file to start a new deposition. You can also use the option "Based on a previous wwPDB deposition.\""""  # noqa: E501
 
     def __isWorkflow(self):
         """Determine if currently operating in Workflow Managed environment
